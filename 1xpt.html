@@ -1,0 +1,896 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - 1xbeT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --accent-color: #FF9800;
+            --dark-color: #1A1A2E;
+            --light-color: #F5F7FA;
+            --gray-color: #6C757D;
+            --error-color: #E53935;
+            --success-color: #43A047;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            height: 700px;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .image-section {
+            flex: 1;
+            background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .image-section > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .logo i {
+            font-size: 42px;
+            color: var(--accent-color);
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .company-info {
+            margin-top: 40px;
+        }
+        
+        .company-info h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .company-info p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .feature i {
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+        
+        .feature span {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .login-section {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .login-header h2 {
+            font-size: 32px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .login-header p {
+            color: var(--gray-color);
+            font-size: 16px;
+        }
+        
+        .success-message {
+            background-color: rgba(67, 160, 71, 0.1);
+            color: var(--success-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            text-align: center;
+            display: none;
+            border: 1px solid var(--success-color);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            border: 2px solid #E0E0E0;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .input-with-icon input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+        }
+        
+        .remember-me label {
+            font-size: 15px;
+            color: var(--gray-color);
+            cursor: pointer;
+        }
+        
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .forgot-password:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to left, var(--primary-dark), var(--primary-color));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 25px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to left, var(--primary-color), var(--primary-light));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(46, 125, 50, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 25px 0;
+            color: var(--gray-color);
+        }
+        
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background-color: #E0E0E0;
+        }
+        
+        .divider::before {
+            right: 0;
+        }
+        
+        .divider::after {
+            left: 0;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .social-btn.google {
+            background-color: #DB4437;
+        }
+        
+        .social-btn.facebook {
+            background-color: #4267B2;
+        }
+        
+        .social-btn.twitter {
+            background-color: #1DA1F2;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .signup-link {
+            text-align: center;
+            color: var(--gray-color);
+        }
+        
+        .signup-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .signup-link a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        /* تحسينات للجوال */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                max-width: 500px;
+            }
+            
+            .image-section {
+                padding: 30px;
+            }
+            
+            .login-section {
+                padding: 30px;
+            }
+            
+            .stats {
+                margin-top: 20px;
+                padding-top: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .image-section, .login-section {
+                padding: 20px;
+            }
+            
+            .login-header h2 {
+                font-size: 26px;
+            }
+            
+            .company-info h2 {
+                font-size: 26px;
+            }
+            
+            .logo h1 {
+                font-size: 26px;
+            }
+            
+            .social-login {
+                gap: 15px;
+            }
+            
+            .social-btn {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+        
+        /* تحسينات للوضع الداكن */
+        @media (prefers-color-scheme: dark) {
+            .login-section {
+                background-color: #1E1E2E;
+                color: #E0E0E0;
+            }
+            
+            .login-header h2, .form-group label {
+                color: #E0E0E0;
+            }
+            
+            .input-with-icon input {
+                background-color: #2D2D3D;
+                border-color: #3D3D4D;
+                color: #E0E0E0;
+            }
+            
+            .divider {
+                color: #A0A0B0;
+            }
+        }
+        
+        /* تحسينات للأداء */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* تحسينات للتفاعل */
+        .password-toggle {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background-color: #E0E0E0;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- القسم الخاص بالصورة والمعلومات -->
+        <div class="image-section">
+            <div>
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>1xbeT</h1>
+                </div>
+                
+                <div class="company-info">
+                    <h2>مرحباً بكم في نظام 1xbeT</h2>
+                    <p>نقدم لكم أحدث الحلول التكنولوجية المتطورة في مجال التحليلات والبيانات. انضم إلى آلاف العملاء الذين يثقون بخدماتنا.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>واجهة مستخدم سهلة ومتطورة</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>أعلى معايير الأمان والحماية</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>دعم فني متواصل على مدار الساعة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">+50K</span>
+                    <span class="stat-label">مستخدم نشط</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">99.8%</span>
+                    <span class="stat-label">رضا العملاء</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">دعم فني</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم تسجيل الدخول -->
+        <div class="login-section">
+            <div class="login-header">
+                <h2>تسجيل الدخول</h2>
+                <p>أدخل بياناتك للوصول إلى حسابك</p>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> تم تسجيل الدخول بنجاح! يتم توجيهك الآن...
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">اسم المستخدم أو البريد الإلكتروني</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="email" placeholder="أدخل اسم المستخدم أو البريد الإلكتروني" required>
+                    </div>
+                    <div class="error-message" id="emailError">يرجى إدخال اسم مستخدم أو بريد إلكتروني صحيح</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                        <span class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" id="passwordStrength"></div>
+                    </div>
+                    <div class="error-message" id="passwordError">كلمة المرور يجب أن تكون على الأقل 6 أحرف</div>
+                </div>
+                
+                <div class="remember-forgot">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">تذكرني</label>
+                    </div>
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">تسجيل الدخول</span>
+                    <div class="loading" id="btnLoading">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </button>
+            </form>
+            
+            <div class="divider">أو تسجيل الدخول باستخدام</div>
+            
+            <div class="social-login">
+                <div class="social-btn google" title="تسجيل الدخول باستخدام جوجل">
+                    <i class="fab fa-google"></i>
+                </div>
+                <div class="social-btn facebook" title="تسجيل الدخول باستخدام فيسبوك">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="social-btn twitter" title="تسجيل الدخول باستخدام تويتر">
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            
+            <div class="signup-link">
+                ليس لديك حساب؟ <a href="#">سجل الآن</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // استيراد Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
+
+        // تكوين Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBnWf-Mnfzo0mVd7cTcGqG0eOW6f5yqXl0",
+            authDomain: "my-learning-site-4cabb.firebaseapp.com",
+            projectId: "my-learning-site-4cabb",
+            storageBucket: "my-learning-site-4cabb.appspot.com",
+            messagingSenderId: "515397554496",
+            appId: "1:515397554496:web:a7dd6607eeb67bf2c56aa5"
+        };
+
+        // تهيئة Firebase
+        try {
+            const app = initializeApp(firebaseConfig);
+            console.log('Firebase initialized successfully:', app.name);
+        } catch (error) {
+            console.error('Error initializing Firebase:', error);
+        }
+    </script>
+
+    <!-- كود التحقق من النموذج -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // العناصر الرئيسية
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const passwordToggle = document.getElementById('passwordToggle');
+            const passwordStrength = document.getElementById('passwordStrength');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoading = document.getElementById('btnLoading');
+            
+            // وظيفة التحقق من صحة البريد الإلكتروني
+            function validateEmail(email) {
+                // قبول اسم المستخدم (أحرف وأرقام فقط) أو بريد إلكتروني
+                const usernameRegex = /^[a-zA-Z0-9_]{3,}$/;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return usernameRegex.test(email) || emailRegex.test(email);
+            }
+            
+            // وظيفة حساب قوة كلمة المرور
+            function calculatePasswordStrength(password) {
+                let strength = 0;
+                if (password.length >= 6) strength += 25;
+                if (password.length >= 8) strength += 15;
+                if (/[A-Z]/.test(password)) strength += 20;
+                if (/[0-9]/.test(password)) strength += 20;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+                return Math.min(strength, 100);
+            }
+            
+            // وظيفة عرض الخطأ
+            function showError(element, message) {
+                element.textContent = message;
+                element.style.display = 'block';
+                element.style.animation = 'slideIn 0.3s ease-out';
+            }
+            
+            // وظيفة إخفاء الخطأ
+            function hideError(element) {
+                element.style.display = 'none';
+            }
+            
+            // إظهار/إخفاء كلمة المرور
+            passwordToggle.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            // تحديث قوة كلمة المرور أثناء الكتابة
+            passwordInput.addEventListener('input', function() {
+                const strength = calculatePasswordStrength(this.value);
+                passwordStrength.style.width = `${strength}%`;
+                
+                // تغيير لون شريط التقدم حسب القوة
+                if (strength < 40) {
+                    passwordStrength.style.backgroundColor = '#E53935';
+                } else if (strength < 70) {
+                    passwordStrength.style.backgroundColor = '#FF9800';
+                } else {
+                    passwordStrength.style.backgroundColor = '#43A047';
+                }
+            });
+            
+            // إخفاء رسائل الخطأ عند التركيز على الحقول
+            emailInput.addEventListener('focus', function() {
+                hideError(emailError);
+            });
+            
+            passwordInput.addEventListener('focus', function() {
+                hideError(passwordError);
+            });
+            
+            // إرسال النموذج
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+                
+                // التحقق من البريد الإلكتروني/اسم المستخدم
+                if (!email) {
+                    showError(emailError, 'اسم المستخدم أو البريد الإلكتروني مطلوب');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    showError(emailError, 'يرجى إدخال اسم مستخدم أو بريد إلكتروني صحيح');
+                    isValid = false;
+                } else {
+                    hideError(emailError);
+                }
+                
+                // التحقق من كلمة المرور
+                if (!password) {
+                    showError(passwordError, 'كلمة المرور مطلوبة');
+                    isValid = false;
+                } else if (password.length < 6) {
+                    showError(passwordError, 'كلمة المرور يجب أن تكون على الأقل 6 أحرف');
+                    isValid = false;
+                } else {
+                    hideError(passwordError);
+                }
+                
+                if (isValid) {
+                    // عرض حالة التحميل
+                    btnText.style.display = 'none';
+                    btnLoading.style.display = 'block';
+                    submitBtn.disabled = true;
+                    
+                    // محاكاة اتصال بالخادم
+                    try {
+                        // هنا يمكنك إضافة اتصال Firebase أو API حقيقي
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+                        
+                        // إخفاء حالة التحميل
+                        btnText.style.display = 'block';
+                        btnLoading.style.display = 'none';
+                        submitBtn.disabled = false;
+                        
+                        // عرض رسالة النجاح
+                        successMessage.style.display = 'block';
+                        successMessage.classList.add('animate__animated', 'animate__fadeIn');
+                        
+                        // تسجيل البيانات في الكونسول (لأغراض التطوير فقط)
+                        console.log('تم تسجيل الدخول بنجاح!');
+                        console.log('بيانات الدخول:', { email, password });
+                        
+                        // إعادة تعيين النموذج بعد تأخير
+                        setTimeout(() => {
+                            loginForm.reset();
+                            passwordStrength.style.width = '0';
+                            successMessage.style.display = 'none';
+                            
+                            // في حالة حقيقية، هنا يمكنك توجيه المستخدم إلى صفحة أخرى
+                            // window.location.href = 'dashboard.html';
+                        }, 3000);
+                        
+                    } catch (error) {
+                        // في حالة حدوث خطأ
+                        btnText.style.display = 'block';
+                        btnLoading.style.display = 'none';
+                        submitBtn.disabled = false;
+                        
+                        showError(emailError, 'حدث خطأ في الاتصال. حاول مرة أخرى.');
+                        console.error('Error during login:', error);
+                    }
+                }
+            });
+
+            // أحداث أزرار التواصل الاجتماعي
+            const socialBtns = document.querySelectorAll('.social-btn');
+            socialBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const platform = this.classList.contains('google') ? 'جوجل' : 
+                                    this.classList.contains('facebook') ? 'فيسبوك' : 'تويتر';
+                    
+                    // إضافة تأثير
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                    
+                    alert(`تسجيل الدخول باستخدام ${platform} - هذه ميزة توضيحية فقط`);
+                });
+            });
+
+            // رابط نسيت كلمة المرور
+            const forgotPasswordLink = document.querySelector('.forgot-password');
+            forgotPasswordLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = prompt('أدخل بريدك الإلكتروني لإعادة تعيين كلمة المرور:');
+                if (email && validateEmail(email)) {
+                    alert(`سيتم إرسال رابط إعادة تعيين كلمة المرور إلى ${email}`);
+                } else if (email) {
+                    alert('يرجى إدخال بريد إلكتروني صحيح');
+                }
+            });
+
+            // رابط التسجيل
+            const signupLink = document.querySelector('.signup-link a');
+            signupLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('سيتم توجيهك إلى صفحة التسجيل - هذه ميزة توضيحية فقط');
+            });
+            
+            // تحسين تجربة المستخدم: تفعيل زر الإدخال عند الضغط على Enter
+            loginForm.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !submitBtn.disabled) {
+                    submitBtn.click();
+                }
+            });
+            
+            // تحميل الصور بشكل أفضل
+            window.addEventListener('load', function() {
+                console.log('تم تحميل الصفحة بنجاح');
+            });
+        });
+    </script>
+</body>
+</html>
